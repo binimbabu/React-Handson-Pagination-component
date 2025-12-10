@@ -1,23 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState, useEffect } from "react";
 
 function App() {
+  var [page, setPage] = useState(1);
+  var [data, setData] = useState([]);
+
+  useEffect(() => {
+    fetch(`https://jsonplaceholder.typicode.com/posts?_limit=10&_page=${page}`)
+      .then((res) => res.json())
+      .then(setData);
+  }, [page]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
+        Previous
+      </button>
+      <button onClick={() => setPage((n) => n + 1)}>Next</button>
+      <ul>
+        {data.map((value) => {
+          return <li key={value.id}>{value.title}</li>;
+        })}
+      </ul>
     </div>
   );
 }
